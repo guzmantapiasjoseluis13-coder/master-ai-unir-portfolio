@@ -1,5 +1,5 @@
-# 1\. SEGURIDAD Y CREDENCIALES 
-\# ============================
+# 1. SEGURIDAD Y CREDENCIALES 
+# ============================
 .env
 .env.* 
 !.env.example
@@ -7,47 +7,47 @@
 *.key
 *.crt
 
-# 2\. IA, DEEP LEARNING Y ARTEFACTOS DE ENTRENAMIENTO
-\# ===================================================
-\# Pesos de modelos y checkpoints
-\*.pt
-\*.pth
-\*.onnx
-\*.safetensors
-\*.bin
-\*.ckpt
-\*.weights
-\*.h5
-\*.tflite
+# 2. IA, DEEP LEARNING Y ARTEFACTOS DE ENTRENAMIENTO
+# ===================================================
+# Pesos de modelos y checkpoints
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+*.ckpt
+*.weights
+*.h5
+*.tflite
 
 # Logs y métricas de experimentos (YOLO, WandB, MLflow)
 runs/ 
 wandb/ 
 mlruns/ 
-lightning\_logs/
-.catboost\_info/
+lightning_logs/
+.catboost_info/
 
-# 3\. DATOS Y DATASETS (Usar DVC o almacenamiento externo para datos pesados) 
+# 3. DATOS Y DATASETS (Usar DVC o almacenamiento externo para datos pesados) 
 # ============================================================================ 
-data/raw/\* 
+data/raw/* 
 !data/raw/.gitkeep 
-data/processed/\* 
+data/processed/* 
 !data/processed/.gitkeep 
 datasets/ 
 *.parquet 
 *.feather 
 *.sqlite3
 
-# 4\. PYTHON, PRUEBAS Y MLOPS 
+# 4. PYTHON, PRUEBAS Y MLOPS 
 # ============================= 
-\_\_pycache\_\_/ 
-\*.py[cod] 
-\*$py.class 
-.pytest\_cache/ 
-.mypy\_cache/ 
-.ruff\_cache/ 
+__pycache__/ 
+*.py[cod] 
+*$py.class 
+.pytest_cache/ 
+.mypy_cache/ 
+.ruff_cache/ 
 .coverage 
-.coverage.\* 
+.coverage.* 
 htmlcov/ 
 .benchmarks/ 
 
@@ -60,31 +60,39 @@ env/
 # Empaquetado y distribución 
 build/ 
 dist/ 
-\*.egg-info/
+*.egg-info/
 
-# 5\. JUPYTER NOTEBOOKS 
+# 5. JUPYTER NOTEBOOKS 
 # ======================
-.ipynb\_checkpoints/ 
-\*-checkpoint.ipynb
+.ipynb_checkpoints/ 
+*-checkpoint.ipynb
 
-# 6\. COMPILACIÓN DE INVESTIGACIÓN Y TFM (LaTeX / Pandoc) 
+# 6. COMPILACIÓN DE INVESTIGACIÓN Y TFM (LaTeX / Pandoc) 
 # ========================================================
-\*.aux 
-\*.fdb\_latexmk 
-\*.fls 
-\*.log 
-\*.synctex.gz 
-\*.toc 
-\*.bbl 
-\*.blg 
-\*.out
+*.aux 
+*.fdb_latexmk 
+*.fls 
+*.log 
+*.synctex.gz 
+*.toc 
+*.bbl 
+*.blg 
+*.out
 
-# 7\. SISTEMA OPERATIVO E IDE 
+# 7. SISTEMA OPERATIVO E IDE 
 # ============================ 
-.DS\_Store 
+.DS_Store 
 Thumbs.db 
 
 # VS Code 
-.vscode/\* 
+.vscode/* 
 !.vscode/extensions.json 
 !.vscode/settings.json
+asignaturas/**/data/*.zip
+data/*.csv
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+asignaturas/**/data/*.csv

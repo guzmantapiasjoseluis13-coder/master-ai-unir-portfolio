@@ -1,38 +1,32 @@
-# ETAPA 1: Builder (Compilación de dependencias)
-FROM python:3.12-slim AS builder
+# Usar una imagen base ligera de Python
+FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
+# Variables de entorno para Python
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
+# Directorio de trabajo
 WORKDIR /app
 
-# Instalar herramientas de compilación (necesarias para algunas librerías)
+# Instalar librerías del sistema necesarias para OpenCV, PyTorch y YOLO
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     gcc \
+    libxcb1 \
+    libgl1 \
+    libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
+# Copiar e instalar las dependencias de Python
 COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
-# Crear wheels o entorno virtual independiente
-RUN python -m pip install --upgrade pip \
-    && pip install --user -r requirements.txt
-
-# ETAPA 2: Runtime (Imagen final ligera)
-FROM python:3.12-slim AS runtime
-
-WORKDIR /app
-
-# Copiar las dependencias instaladas desde la etapa builder
-COPY --from=builder /root/.local /root/.local
-ENV PATH=/root/.local/bin:$PATH
-
-# Copiar el código fuente
+# Copiar el resto del código fuente
 COPY . .
 
-# Exponer el puerto del backend (FastAPI)
+# Exponer el puerto del backend
 EXPOSE 8000
 
-# Comando por defecto
+# Comando por defecto para arrancar FastAPI
 CMD ["uvicorn", "tfm.backend_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

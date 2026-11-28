@@ -8,6 +8,7 @@ pillow>=10.2.0
 torch>=2.2.0
 torchvision>=0.17.0
 ultralytics>=8.1.0
+
 opencv-python-headless>=4.9.0
 
 # 3. NLP, RAG & AGENTIC AI (Proyecto FÉNIX & PLN Chat)
@@ -37,3 +38,5 @@ pytest-cov>=4.1.0
 httpx>=0.27.0
 ruff>=0.3.0
 mypy>=1.9.0
+
+PyMuPDF>=1.24.0
